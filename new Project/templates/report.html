@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold m-0">Attendance Report</h2>
+    <div>
+        <a href="{{ url_for('export.export_csv', type='registration') }}" class="btn btn-secondary rounded-pill px-3 me-2">
+            <i class="ph ph-export"></i> CSV Registration
+        </a>
+        <a href="{{ url_for('export.export_csv', type='attendance') }}" class="btn btn-primary rounded-pill px-3 me-2">
+            <i class="ph ph-file-csv"></i> CSV Report
+        </a>
+        <button class="btn btn-danger rounded-pill px-3" onclick="exportPDF()">
+            <i class="ph ph-file-pdf"></i> PDF Report
+        </button>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 rounded-4 mb-4">
+    <div class="card-body p-4">
+        
+        <!-- Filters -->
+        <div class="mb-4">
+            <label class="form-label fw-semibold">Filter Mode:</label>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-primary active btn-sm rounded-pill px-3" onclick="filterReport('all', this)">All</button>
+                <button class="btn btn-outline-success btn-sm rounded-pill px-3" onclick="filterReport('both', this)">Present Both Days</button>
+                <button class="btn btn-outline-info btn-sm rounded-pill px-3" onclick="filterReport('day1', this)">Only Day 1</button>
+                <button class="btn btn-outline-warning btn-sm rounded-pill px-3" onclick="filterReport('day2', this)">Only Day 2</button>
+                <button class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="filterReport('absent', this)">Absent Both Days</button>
+            </div>
+        </div>
+
+        <div class="table-responsive" id="pdfReportContainer">
+            <h4 class="mb-3 d-none" id="pdfTitle">Workshop Attendance Report</h4>
+            <table class="table table-bordered align-middle" id="reportTable">
+                <thead class="table-light">
+                    <tr>
+                        <th>Reg No</th>
+                        <th>Name</th>
+                        <th class="text-center">Day 1</th>
+                        <th class="text-center">Day 2</th>
+                        <th class="text-center">Total Present</th>
+                    </tr>
+                </thead>
+                <tbody id="reportList">
+                    <tr><td colspan="5" class="text-center text-muted">Loading report...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        loadReport();
+    });
+</script>
+{% endblock %}

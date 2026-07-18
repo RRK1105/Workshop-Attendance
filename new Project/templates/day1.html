@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold m-0">Day 1 Attendance</h2>
+    <div>
+        <button class="btn btn-success rounded-pill px-4 me-2" onclick="bulkMark('day1', true)">
+            <i class="ph ph-check-square me-1"></i> Mark All Present
+        </button>
+        <button class="btn btn-outline-danger rounded-pill px-4" onclick="bulkMark('day1', false)">
+            <i class="ph ph-x-square me-1"></i> Mark All Absent
+        </button>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 rounded-4 mb-4">
+    <div class="card-body p-4">
+        <div class="d-flex mb-4">
+            <div class="input-group" style="max-width: 400px;">
+                <span class="input-group-text bg-light border-end-0"><i class="ph ph-magnifying-glass"></i></span>
+                <input type="text" id="searchInput" class="form-control bg-light border-start-0" placeholder="Search participants..." onkeyup="filterParticipantsAttendance()">
+            </div>
+        </div>
+        
+        <div class="table-responsive">
+            <table class="table table-hover align-middle" id="attendanceTable">
+                <thead>
+                    <tr>
+                        <th>Reg No</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th class="text-center">Status</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="attendanceList">
+                    <tr><td colspan="5" class="text-center text-muted">Loading participants...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const DAY = 'day1';
+    document.addEventListener("DOMContentLoaded", () => {
+        loadAttendance(DAY);
+    });
+</script>
+{% endblock %}
